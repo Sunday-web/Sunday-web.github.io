@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import cubeCover from './assets/cube-cover.webp'
 import rideCover from './assets/ride-cover.webp'
+import bikeCover from './assets/bike-cover.jpg'
 import rideCode from './assets/ride-wechat.jpg'
 import sundayIcon from './assets/sunday-icon.png'
 
@@ -16,6 +17,7 @@ const projects = [
     cover: cubeCover,
     coverAlt: '在线魔方封面，展示实体魔方和手机上的复原界面',
     url: 'https://sunday-web.github.io/online-magic-cube/',
+    actionLabel: '打开在线魔方',
   },
   {
     id: 'ride',
@@ -24,6 +26,18 @@ const projects = [
     description: '记录每一次骑行，回看路线和数据，也可以生成骑行海报。',
     cover: rideCover,
     coverAlt: '骑迹封面，展示骑行轨迹、里程统计和骑行海报',
+  },
+  {
+    id: 'bicycle',
+    category: '网页应用',
+    name: '公路自行车模型与配置器',
+    description: '360° 预览公路车三维模型，切换车型与模型版本，并下载模型文件。',
+    cover: bikeCover,
+    coverAlt: '紫银涂装的 GIANT PROPEL S 公路自行车三维模型',
+    coverWidth: 1024,
+    coverHeight: 720,
+    url: 'https://sunday-web.github.io/bicycle-model/',
+    actionLabel: '打开配置器',
   },
 ]
 </script>
@@ -52,14 +66,14 @@ const projects = [
           :aria-labelledby="`project-${project.id}`"
         >
           <div class="project-cover" :class="`project-cover--${project.id}`">
-            <img :src="project.cover" :alt="project.coverAlt" width="1086" height="1448">
+            <img :src="project.cover" :alt="project.coverAlt" :width="project.coverWidth ?? 1086" :height="project.coverHeight ?? 1448">
           </div>
           <div class="project-content">
             <p class="project-category">{{ project.category }}</p>
             <h2 :id="`project-${project.id}`">{{ project.name }}</h2>
             <p class="project-description">{{ project.description }}</p>
             <a v-if="project.url" class="project-action" :href="project.url">
-              打开在线魔方 <span aria-hidden="true">↗</span>
+              {{ project.actionLabel }} <span aria-hidden="true">↗</span>
             </a>
             <button
               v-else
