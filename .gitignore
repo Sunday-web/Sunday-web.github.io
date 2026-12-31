@@ -60,3 +60,6 @@ typings/
 _book
 # next.js build output
 .next
+
+# Vite build output
+/dist/

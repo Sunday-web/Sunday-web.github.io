@@ -1,0 +1,277 @@
+@paper: #f8f8f3;
+@ink: #1c2420;
+@muted: #515e57;
+@line: #dedfd6;
+@green: #1d553f;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: @ink;
+  background: @paper;
+  font: 16px/1.6 "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #235ec4;
+  outline-offset: 4px;
+}
+
+.shell {
+  width: min(1080px, calc(100% - 80px));
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid @line;
+}
+
+.brand,
+.github-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -.03em;
+}
+
+.github-link {
+  font-size: 14px;
+  font-weight: 650;
+
+  &:hover {
+    color: @green;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.main-content {
+  padding-block: clamp(38px, 6vw, 68px) 64px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(38px, 5.5vw, 72px);
+  font-weight: 790;
+  letter-spacing: -.055em;
+  line-height: 1.14;
+}
+
+.title-dot {
+  display: inline-block;
+  width: .19em;
+  height: .19em;
+  margin-inline-start: .19em;
+  border-radius: 50%;
+  background: #4f8e69;
+}
+
+.intro {
+  margin-top: 14px;
+  color: @muted;
+  font-size: 17px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 34px;
+}
+
+.project-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid @line;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.project-cover {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  padding: 24px;
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-position: center;
+  background-size: 16px 16px;
+
+  &--cube {
+    --dot-color: #aebfd8;
+    background-color: #e3ecf9;
+  }
+
+  &--ride {
+    --dot-color: #b0c3a5;
+    background-color: #e6efdf;
+  }
+
+  img {
+    display: block;
+    width: min(100%, 202px);
+    height: auto;
+    border-radius: 9px;
+    box-shadow: 0 8px 24px #1a2c3830;
+  }
+}
+
+.project-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px 26px 26px;
+}
+
+.project-category {
+  color: @green;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.project-content h2 {
+  margin-top: 5px;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 760;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+
+.project-description {
+  margin-block: 9px 19px;
+  color: @muted;
+  font-size: 15px;
+}
+
+.project-action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-top: auto;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: @ink;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+
+  &:hover {
+    background: @green;
+  }
+}
+
+.scan-dialog {
+  width: min(400px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 44px 22px 24px;
+  border: 1px solid @line;
+  border-radius: 20px;
+  background: #fff;
+  color: @ink;
+  text-align: center;
+
+  &::backdrop {
+    background: #142018aa;
+  }
+
+  h2 {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 9px 0 15px;
+    color: @muted;
+    font-size: 14px;
+  }
+
+  img {
+    display: block;
+    width: min(100%, 240px);
+    height: auto;
+    margin-inline: auto;
+  }
+}
+
+.scan-dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: @ink;
+    cursor: pointer;
+    font-size: 25px;
+    line-height: 1;
+
+    &:hover {
+      background: @paper;
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .shell {
+    width: calc(100% - 36px);
+  }
+
+  .site-header {
+    min-height: 62px;
+  }
+
+  .main-content {
+    padding-bottom: 40px;
+  }
+
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  .project-content {
+    padding-inline: 20px;
+  }
+}
